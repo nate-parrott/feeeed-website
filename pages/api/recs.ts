@@ -62,6 +62,15 @@ interface FirebaseStringField {
     stringValue: string;
 }
 
+// Share pages are public, so sync account details never belong in them. Same as in firebase/feeeed/src/utils.ts.
+function publicSubscriptions(subscriptions: Subscription[]): Subscription[] {
+    return subscriptions.map((sub) => {
+        if (!sub?.data?.feed) return sub;
+        const { hostedAccountId, hostedStreamId, ...feed } = sub.data.feed;
+        return { ...sub, data: { ...sub.data, feed: feed as SubscriptionData['feed'] } };
+    });
+}
+
 function parseRecs(data: any, id: string): RecommendationsList | undefined {
     if (!data || !data.fields) {
         return undefined;
@@ -72,7 +81,7 @@ function parseRecs(data: any, id: string): RecommendationsList | undefined {
         title: fields.title?.stringValue,
         description: fields.description?.stringValue,
         creator: fields.creator?.stringValue,
-        subscriptions: JSON.parse(fields.subscriptionsJson.stringValue),
+        subscriptions: publicSubscriptions(JSON.parse(fields.subscriptionsJson.stringValue)),
     };
     return recs;
 }
