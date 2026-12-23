@@ -1,6 +1,6 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
-import { deleteUndefines } from "./utils";
+import { deleteUndefines, publicSubscriptions } from "./utils";
 import { notify, NotifyFeedPayload, notifyFeedWithGlobalId } from "./notifs";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { onTaskDispatched } from "firebase-functions/v2/tasks";
@@ -39,7 +39,7 @@ export const upload = functions.https.onRequest((request, response) => {
         title: recommendationsList.title,
         description: recommendationsList.description,
         creator: recommendationsList.creator,
-        subscriptionsJson: JSON.stringify(recommendationsList.subscriptions),
+        subscriptionsJson: JSON.stringify(publicSubscriptions(recommendationsList.subscriptions)),
     };
     docData = deleteUndefines(docData);
     const docId = docRef.id;
@@ -55,7 +55,7 @@ export const download = functions.https.onRequest((request, response) => {
     docRef.get().then((doc) => {
         if (doc.exists) {
             const docData = doc.data() as RecommendationsListFirebaseDoc;
-            const subscriptions = JSON.parse(docData.subscriptionsJson) as any[];
+            const subscriptions = publicSubscriptions(JSON.parse(docData.subscriptionsJson));
             const recommendationsList: RecommendationsList = {
                 id: docId,
                 title: docData.title,
