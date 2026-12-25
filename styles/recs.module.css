@@ -15,6 +15,16 @@
     }
 }
 
+/* NOTICE */
+
+.notice {
+    background-color: #FFE9C2;
+    border-radius: 1em;
+    padding: 0.9em 1.2em;
+    margin-bottom: 2em;
+    line-height: 1.4;
+}
+
 /* HEADER */
 
 .header {

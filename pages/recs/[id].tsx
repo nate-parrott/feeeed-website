@@ -38,6 +38,10 @@ const RecView = ({rec}: {rec: RecommendationsList}) => {
             
             <div className={styles.root}>
                 { showingDownloadBar && <DownloadAppBar dismiss={() => setShowingDownloadBar(true)} /> }
+                <div className={styles.notice} role="note">
+                    <strong>Shared lists are going away on January 23, 2027.</strong>{' '}
+                    To keep this one, follow it on Feeeed or download the OPML file before then.
+                </div>
                 <div className={styles.header}>
                     { rec.title && <h1>{rec.title}</h1> }
                     { subParts.length > 0 && <h2>{subtitle}</h2> }
